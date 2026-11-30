@@ -59,13 +59,8 @@
   <div id="plansBox" class="box hidden">
     <h2>اختر الباقة</h2>
 
-    <button class="plan" data-plan="term_1" data-amount="1700">
-      <strong>ترم واحد — 17 ريال</strong><br>
-      <span class="muted">اشتراك لمدة فصل دراسي واحد</span>
-    </button>
-
-    <button class="plan" data-plan="terms_2" data-amount="2800">
-      <strong>ترمين — 28 ريال</strong><br>
+    <button class="plan" data-plan="terms_2_40" data-amount="4000">
+      <strong>ترمين — 40 ريال</strong><br>
       <span class="muted">اشتراك لفصلين دراسيين</span>
     </button>
   </div>
@@ -209,17 +204,15 @@
       const planCode = button.dataset.plan;
       const amount = Number(button.dataset.amount);
 
-      if (!["term_1", "terms_2"].includes(planCode)) return;
-      if (![1700, 2800].includes(amount)) return;
+      if (planCode !== "terms_2_40") return;
+      if (amount !== 4000) return;
 
       paymentStarted = true;
       plansBox.classList.add("hidden");
       paymentBox.classList.remove("hidden");
 
       document.getElementById("selectedPlanTitle").textContent =
-        planCode === "term_1"
-          ? "ترم واحد — 17 ريال"
-          : "ترمين — 28 ريال";
+        "ترمين — 40 ريال";
 
       const callbackUrl =
         new URL("payment-result.html", window.location.href).href;
@@ -230,9 +223,7 @@ window.Moyasar.init({
   currency: "SAR",
 
   description:
-    planCode === "term_1"
-      ? "Jalye - Term 1"
-      : "Jalye - Terms 2",
+    "Jalye - Terms 2",
 
   publishable_api_key: MOYASAR_PUBLISHABLE_TEST_KEY,
   callback_url: callbackUrl,
